@@ -1,0 +1,609 @@
+{
+  "id": "knights",
+  "title": "王立騎士團 AU",
+  "category": "騎士團",
+  "description": "席拉在王都的故事，從麥穗旅店的一個深夜開始。",
+  "publishedCount": 86,
+  "seriesId": "aurelis-au",
+  "seriesTitle": "Aurelis AU",
+  "volumes": [
+    {
+      "label": "第一卷",
+      "numeral": "I",
+      "title": "留在王都的理由",
+      "cover": "1",
+      "start": 1,
+      "end": 26
+    },
+    {
+      "label": "第二卷",
+      "numeral": "II",
+      "title": "還沒說出口的話",
+      "cover": "2",
+      "start": 27,
+      "end": 56
+    },
+    {
+      "label": "第三卷",
+      "numeral": "III",
+      "title": "與你相處的日子",
+      "cover": "3",
+      "start": 57,
+      "end": 85
+    },
+    {
+      "label": "第四卷",
+      "numeral": "IV",
+      "title": "重逢與未完的戀歌",
+      "cover": "4",
+      "start": 86,
+      "end": 108
+    },
+    {
+      "label": "第五卷",
+      "numeral": "V",
+      "title": "獻給你的榮耀",
+      "cover": "5",
+      "start": 109,
+      "end": 130
+    },
+    {
+      "label": "第六卷",
+      "numeral": "VI",
+      "title": "契約之外的約定",
+      "cover": "6",
+      "start": 131,
+      "end": 165
+    },
+    {
+      "label": "第七卷",
+      "numeral": "VII",
+      "title": "把心意交給你",
+      "cover": "7",
+      "start": 166,
+      "end": 186
+    },
+    {
+      "label": "第八卷",
+      "numeral": "VIII",
+      "title": "與過去告別以後",
+      "cover": "8",
+      "start": 187,
+      "end": 206
+    },
+    {
+      "label": "第九卷",
+      "numeral": "IX",
+      "title": "讓我找到你",
+      "cover": "9",
+      "start": 207,
+      "end": 243
+    },
+    {
+      "label": "第十卷",
+      "numeral": "X",
+      "title": "",
+      "cover": "10",
+      "start": 244,
+      "end": 249
+    }
+  ],
+  "chapters": [
+    {
+      "id": "001",
+      "title": "麥穗旅店的深夜",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/001.json"
+    },
+    {
+      "id": "002",
+      "title": "騎士團的臨時職員",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/002.json"
+    },
+    {
+      "id": "003",
+      "title": "文書部的第一天",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/003.json"
+    },
+    {
+      "id": "004",
+      "title": "午餐多了一個人",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/004.json"
+    },
+    {
+      "id": "005",
+      "title": "你最近心情很好？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/005.json"
+    },
+    {
+      "id": "006",
+      "title": "藥劑室的午後",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/006.json"
+    },
+    {
+      "id": "007",
+      "title": "古物店打烊之後",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/007.json"
+    },
+    {
+      "id": "008",
+      "title": "休假日的邀請",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/008.json"
+    },
+    {
+      "id": "009",
+      "title": "那座湖的方向",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/009.json"
+    },
+    {
+      "id": "010",
+      "title": "送錯地方的信",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/010.json"
+    },
+    {
+      "id": "011",
+      "title": "騎士的勝負",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/011.json"
+    },
+    {
+      "id": "012",
+      "title": "原本只有兩個人",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/012.json"
+    },
+    {
+      "id": "013",
+      "title": "藥劑室裡的小偷",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/013.json"
+    },
+    {
+      "id": "014",
+      "title": "第一份薪水",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/014.json"
+    },
+    {
+      "id": "015",
+      "title": "薇拉小姐的隨行者",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/015.json"
+    },
+    {
+      "id": "016",
+      "title": "今晚留下來吃飯",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/016.json"
+    },
+    {
+      "id": "017",
+      "title": "這次換我約你",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/017.json"
+    },
+    {
+      "id": "018",
+      "title": "今晚不打算早回去",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/018.json"
+    },
+    {
+      "id": "019",
+      "title": "有一點不一樣",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/019.json"
+    },
+    {
+      "id": "020",
+      "title": "消失的拍賣品",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/020.json"
+    },
+    {
+      "id": "021",
+      "title": "西郊馬術場的意外",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/021.json"
+    },
+    {
+      "id": "022",
+      "title": "最後一箱文件",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/022.json"
+    },
+    {
+      "id": "023",
+      "title": "散場以後",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/023.json"
+    },
+    {
+      "id": "024",
+      "title": "還沒說出口的話",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/024.json"
+    },
+    {
+      "id": "025",
+      "title": "不請自來的客人",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/025.json"
+    },
+    {
+      "id": "026",
+      "title": "差一點就走了",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/026.json"
+    },
+    {
+      "id": "027",
+      "title": "歡迎入住！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/027.json"
+    },
+    {
+      "id": "028",
+      "title": "騎士團開放日・上",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/028.json"
+    },
+    {
+      "id": "029",
+      "title": "騎士團開放日・下",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/029.json"
+    },
+    {
+      "id": "030",
+      "title": "今天沒有特別的安排",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/030.json"
+    },
+    {
+      "id": "031",
+      "title": "今晚的舞伴",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/031.json"
+    },
+    {
+      "id": "032",
+      "title": "一個沒有計畫的週末",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/032.json"
+    },
+    {
+      "id": "033",
+      "title": "今天不准談公事",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/033.json"
+    },
+    {
+      "id": "034",
+      "title": "醫生也有不想見的人",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/034.json"
+    },
+    {
+      "id": "035",
+      "title": "團長的私人晚餐",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/035.json"
+    },
+    {
+      "id": "036",
+      "title": "少了一句邀請",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/036.json"
+    },
+    {
+      "id": "037",
+      "title": "舊星圖上的那座塔",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/037.json"
+    },
+    {
+      "id": "038",
+      "title": "工坊街的濃煙",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/038.json"
+    },
+    {
+      "id": "039",
+      "title": "這個箱子不能亂搬！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/039.json"
+    },
+    {
+      "id": "040",
+      "title": "社交季開始了",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/040.json"
+    },
+    {
+      "id": "041",
+      "title": "今天來了一位奇怪的訪客",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/041.json"
+    },
+    {
+      "id": "042",
+      "title": "春天的邀請",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/042.json"
+    },
+    {
+      "id": "043",
+      "title": "花房裡的下午茶",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/043.json"
+    },
+    {
+      "id": "044",
+      "title": "今天下班以後有空嗎？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/044.json"
+    },
+    {
+      "id": "045",
+      "title": "今天算是約會嗎？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/045.json"
+    },
+    {
+      "id": "046",
+      "title": "梅倫家的兩位先生",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/046.json"
+    },
+    {
+      "id": "047",
+      "title": "三位客人，一張椅子",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/047.json"
+    },
+    {
+      "id": "048",
+      "title": "春天的野草有點忙",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/048.json"
+    },
+    {
+      "id": "049",
+      "title": "今晚由我送您回去",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/049.json"
+    },
+    {
+      "id": "050",
+      "title": "星光落下的地方",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/050.json"
+    },
+    {
+      "id": "051",
+      "title": "再逛一間就好",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/051.json"
+    },
+    {
+      "id": "052",
+      "title": "重新開門的第一天",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/052.json"
+    },
+    {
+      "id": "053",
+      "title": "我不要總有一天",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/053.json"
+    },
+    {
+      "id": "054",
+      "title": "今晚誰都別想準時下班！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/054.json"
+    },
+    {
+      "id": "055",
+      "title": "今晚，整座王都都亮了",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/055.json"
+    },
+    {
+      "id": "056",
+      "title": "在妳出發以前",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/056.json"
+    },
+    {
+      "id": "057",
+      "title": "公主殿下的一生請求",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/057.json"
+    },
+    {
+      "id": "058",
+      "title": "王宮裡有兩隻不能抓的動物！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/058.json"
+    },
+    {
+      "id": "059",
+      "title": "殿下，和您訂婚的人在那裡！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/059.json"
+    },
+    {
+      "id": "060",
+      "title": "沒有你的這幾天",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/060.json"
+    },
+    {
+      "id": "061",
+      "title": "新家裡的第一場災難",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/061.json"
+    },
+    {
+      "id": "062",
+      "title": "薇拉小姐，這次真的只是出遠門",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/062.json"
+    },
+    {
+      "id": "063",
+      "title": "今晚只是普通聚餐！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/063.json"
+    },
+    {
+      "id": "064",
+      "title": "公主殿下，草莓塔不能當作理由！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/064.json"
+    },
+    {
+      "id": "065",
+      "title": "你不是已經拒絕我了嗎？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/065.json"
+    },
+    {
+      "id": "066",
+      "title": "請把我當成大人！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/066.json"
+    },
+    {
+      "id": "067",
+      "title": "天亮以後",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/067.json"
+    },
+    {
+      "id": "068",
+      "title": "白榆渡的舊日紀錄",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/068.json"
+    },
+    {
+      "id": "069",
+      "title": "找到之後",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/069.json"
+    },
+    {
+      "id": "070",
+      "title": "騎士才不會這樣談戀愛！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/070.json"
+    },
+    {
+      "id": "071",
+      "title": "今晚的月光花不開了！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/071.json"
+    },
+    {
+      "id": "072",
+      "title": "新家的午後茶會",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/072.json"
+    },
+    {
+      "id": "073",
+      "title": "艾德凡家的秘密",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/073.json"
+    },
+    {
+      "id": "074",
+      "title": "今天的風很適合放風箏",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/074.json"
+    },
+    {
+      "id": "075",
+      "title": "還有很多地方沒去",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/075.json"
+    },
+    {
+      "id": "076",
+      "title": "曼蒂寄來了一箱什麼東西？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/076.json"
+    },
+    {
+      "id": "077",
+      "title": "今晚有空嗎？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/077.json"
+    },
+    {
+      "id": "078",
+      "title": "久違的王都",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/078.json"
+    },
+    {
+      "id": "079",
+      "title": "說好的友誼賽呢？",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/079.json"
+    },
+    {
+      "id": "080",
+      "title": "關於追求這件事",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/080.json"
+    },
+    {
+      "id": "081",
+      "title": "誰知道會變成這樣",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/081.json"
+    },
+    {
+      "id": "082",
+      "title": "今天換我來",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/082.json"
+    },
+    {
+      "id": "083",
+      "title": "今天誰都別想保持乾爽！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/083.json"
+    },
+    {
+      "id": "084",
+      "title": "今晚我們是壞人！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/084.json"
+    },
+    {
+      "id": "085",
+      "title": "下次見，王都！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/085.json"
+    },
+    {
+      "id": "086",
+      "title": "北境來的提案",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/086.json"
+    }
+  ]
+}

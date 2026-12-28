@@ -1,4 +1,8 @@
 {
+  "originals": [
+    { "title": "Aurelis", "cover": "academy", "to": "/series/aurelis" },
+    { "title": "王立騎士團 AU", "cover": "knights", "to": "/series/aurelis-au/knights" }
+  ],
   "quickLinks": [
     { "label": "快速入口", "icon": "auto_awesome" },
     { "label": "熱門排行", "icon": "local_fire_department" },
@@ -8,6 +12,7 @@
   "themes": [
     {
       "id": "禁忌之戀",
+      "cover": "rose",
       "themeName": "禁忌之戀",
       "description": "危險、曖昧與命運交錯的故事。",
       "icon": "book-icon01.png",
@@ -16,6 +21,7 @@
     },
     {
       "id": "輕小說",
+      "cover": "island",
       "themeName": "輕小說",
       "description": "輕盈又奇幻，適合深夜慢慢讀。",
       "icon": "book-icon02.png",
@@ -24,6 +30,7 @@
     },
     {
       "id": "痴男怨女",
+      "cover": "letter",
       "themeName": "痴男怨女",
       "description": "愛恨拉扯、心動與遺憾的篇章。",
       "icon": "book-icon03.png",
