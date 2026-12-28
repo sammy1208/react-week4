@@ -18,13 +18,14 @@
       "themeName": "禁忌之戀",
       "subtitle": "收錄排球相關的小說與創作筆記",
       "wordTitle": [
-        { "name": "佐久侑", "icon": "person", "cpKey": "SakuAtsu" },
-        { "name": "治角名", "icon": "sports_handball", "cpKey": "OsaSuna" },
-        { "name": "兔赤", "icon": "favorite", "cpKey": "BokuAka" },
-        { "name": "黑研", "icon": "eyeglasses", "cpKey": "KuroKen" },
-        { "name": "灰夜久", "icon": "dark_mode", "cpKey": "HaiYaku" },
+        { "name": "佐久侑", "icon": "person", "cpKey": "SakuAtsu", "art": "quill" },
+        { "name": "治角名", "icon": "sports_handball", "cpKey": "OsaSuna", "art": "wheat" },
+        { "name": "兔赤", "icon": "favorite", "cpKey": "BokuAka", "art": "feather" },
+        { "name": "黑研", "icon": "eyeglasses", "cpKey": "KuroKen", "art": "cat" },
+        { "name": "灰夜久", "icon": "dark_mode", "cpKey": "HaiYaku", "art": "moon" },
         {
           "name": "排球其他",
+          "art": "ball",
           "icon": "sports_volleyball",
           "cpKey": "HaikyuuCP"
         }
