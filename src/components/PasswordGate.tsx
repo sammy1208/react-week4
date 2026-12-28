@@ -35,6 +35,7 @@ async function verifyPassword(password: string, signal?: AbortSignal) {
 
 export default function PasswordGate({ children }: PasswordGateProps) {
   const [status, setStatus] = useState<GateStatus>("checking");
+  const [visible, setVisible] = useState(false);
   const [passwordInput, setPasswordInput] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -67,6 +68,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
 
   useEffect(() => {
     function handlePasswordCleared() {
+      setVisible(false);
       setPasswordInput("");
       setErrorMessage("");
       setStatus("locked");
@@ -86,6 +88,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
       return;
     }
 
+    setVisible(false);
     setIsSubmitting(true);
     setErrorMessage("");
 
@@ -98,7 +101,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
       if (error instanceof NovelDecryptionError) {
         setErrorMessage("密碼不正確，請重新輸入。");
       } else {
-        setErrorMessage("無法讀取密碼驗證資料，請確認網站已重新部署。");
+        setErrorMessage("無法驗證密碼，請檢查網路後重試。");
       }
     } finally {
       setIsSubmitting(false);
@@ -120,28 +123,30 @@ export default function PasswordGate({ children }: PasswordGateProps) {
   return (
     <main className="password-gate">
       <section className="password-gate__panel" aria-labelledby="password-gate-title">
-        <div className="password-gate__mark" aria-hidden="true">
-          ✦
-        </div>
-        <p className="password-gate__eyebrow">PRIVATE LIBRARY</p>
-        <h1 id="password-gate-title">貓貓書城</h1>
-        <p className="password-gate__intro">
-          這座書城受到密碼保護。請先解鎖，才能進入網站。
-        </p>
-
+        <img className="gate-crest" src={BASE_URL + "img/private/crest.webp"} alt="" />
+        <p className="gate-brand">Nyarchive</p>
+        <h1 id="password-gate-title">貓貓書庫</h1>
+        <div className="gate-divider" aria-hidden="true">◆</div>
         <form className="password-gate__form" onSubmit={handleSubmit}>
           <label htmlFor="site-password">閱讀密碼</label>
-          <input
-            id="site-password"
-            type="password"
-            value={passwordInput}
-            onChange={(event) => setPasswordInput(event.target.value)}
-            autoComplete="current-password"
-            autoFocus
-            aria-describedby={errorMessage ? "site-password-error" : undefined}
-          />
+          <div className="gate-field">
+            <svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="16" cy="8" r="5"/><path d="M12 12 3 21m2-2 3 3m0-6 3 3"/>
+            </svg>
+            <input id="site-password" type={visible ? "text" : "password"}
+              value={passwordInput} onChange={e => setPasswordInput(e.target.value)}
+              autoComplete="current-password" autoFocus disabled={isSubmitting}
+              aria-invalid={!!errorMessage} aria-describedby={errorMessage ? "site-password-error" : undefined} />
+            <button type="button" disabled={isSubmitting} aria-label={visible ? "隱藏密碼" : "顯示密碼"}
+              onClick={() => setVisible(v => !v)}>
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                {visible && <path d="M3 3 21 21"/>}
+              </svg>
+            </button>
+          </div>
           <button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? "驗證中……" : "進入書城"}
+            {isSubmitting ? "驗證中……" : "進入書庫 →"}
           </button>
           {errorMessage ? (
             <p id="site-password-error" className="password-gate__error" role="alert">
@@ -151,7 +156,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
         </form>
 
         <p className="password-gate__notice">
-          密碼只保留在目前的瀏覽器分頁，關閉分頁後即會清除。
+          密碼僅保留於目前的分頁
         </p>
       </section>
     </main>

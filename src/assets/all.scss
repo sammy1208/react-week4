@@ -1,21 +1,16 @@
-@import url("https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&family=Gabriela&family=Noto+Sans+TC:wght@100..900&family=Noto+Serif+TC:wght@200..900&family=Quicksand:wght@300..700&display=swap");
+@use "./base/reset";
+@use "./base/base";
+@use "./base/color";
+@use "./base/fontsize";
+@use "./base/glass-effect";
+@use "./base/components";
 
-@import "./utils/mixins.scss";
+@use "./layout/header.scss";
+@use "./layout/footer.scss";
+@use "./pages/bookpage.scss";
+@use "./pages/passwordGate.scss";
+@use "./pages/companionPage.scss";
 
-@import "./base/reset";
-@import "./base/base";
-@import "./base/color";
-@import "./base/fontsize";
-@import "./base/glass-effect";
-@import "./base/components";
-
-@import "./layout/header.scss";
-@import "./layout/footer.scss";
-@import "./pages/bookpage.scss";
-@import "./pages/passwordGate.scss";
-@import "./pages/companionPage.scss";
-
-// @import './pages/index.scss';
-@import "./pages/home.scss";
-@import "./pages/aurelis.scss";
-@import "./pages/wordPage.scss";
+@use "./pages/home.scss";
+@use "./pages/aurelis.scss";
+@use "./pages/wordPage.scss";

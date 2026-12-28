@@ -1,0 +1,40 @@
+.library-page {
+  background: linear-gradient(#031915bb,#031915ee), url("/img/background03.webp") center / cover fixed;
+  min-height: 90vh;
+  padding: clamp(24px,5vw,70px) 14px;
+  color: #f4e9d4;
+  section {
+    max-width: 920px;
+    margin: auto;
+    padding: clamp(16px,4vw,46px);
+    background: #071e1bea;
+    border: 1px solid #a38248;
+    border-radius: 10px;
+  }
+  h1 { text-align: center; font-size: clamp(26px,4vw,38px); letter-spacing: .15em; color: #ffde9e; margin-bottom: .8em; }
+  input {
+    display: block;
+    width: 100%;
+    border: 1px solid #b69156;
+    background: #122e29;
+    border-radius: 8px;
+    padding: 14px;
+    font: inherit;
+    font-size: 16px;
+    color: inherit;
+    &::placeholder { color: #cec7b8; }
+  }
+  nav { display: flex; justify-content: center; gap: 2em; }
+  nav a { padding-block: .5em; }
+  [aria-current], a:hover h2 { color: #ffdc96; border-bottom: 1px solid; }
+  .library-info, li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .library-info { margin: 1.4em 0 .4em; color: #d8c9ae; font-size: 15px; }
+  .library-info button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 10px 0; }
+  li { border-top: 1px solid #e4bd7644; }
+  li a { padding: 16px 0; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  h2 { width: fit-content; font-size: clamp(18px,2vw,23px); margin: .2em 0; line-height: 1.5; }
+  small, p { color: #d6c6a7; font-size: 14px; }
+  p { text-align: center; margin-top: 2em; }
+  section > button { display: block; margin: 1.5em auto; }
+  @media(max-width: 520px) { .book-tool-btn { font-size: 14px; padding: 0 10px; } }
+}

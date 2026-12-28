@@ -3,14 +3,17 @@ import { Link, useParams } from "react-router-dom";
 import { fetchSeriesStory } from "../api/series";
 import Nav from "../components/Nav";
 import VolumeShelf from "../components/VolumeShelf";
+import { useBookshelf } from "../hooks/useBookshelf";
 import { SeriesStory } from "../types/series";
 
 export default function SeriesStoryPage() {
   const { seriesId = "", storyId = "" } = useParams();
   const seriesPath = `/series/${seriesId}`;
   const storyPath = `${seriesPath}/${storyId}`;
+  const { preferences, finished } = useBookshelf();
   const [story, setStory] = useState<SeriesStory | null>(null);
   const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -26,7 +29,7 @@ export default function SeriesStoryPage() {
     return () => {
       active = false;
     };
-  }, [seriesId, storyId]);
+  }, [seriesId, storyId, attempt]);
 
   const publishedCount = story?.chapters.filter((chapter) => chapter.status === "published").length ?? 0;
   if (story?.volumes?.length) {
@@ -57,7 +60,9 @@ export default function SeriesStoryPage() {
           {story && <span className="aurelis-chapter-count">已上架 {publishedCount} 章</span>}
         </div>
 
-        {error && <p className="aurelis-status">{error}</p>}
+        {error && <p className="aurelis-status" role="alert">{error}
+          <button className="book-tool-btn" onClick={() => setAttempt(n => n + 1)}>重試</button>
+        </p>}
         {!story && !error && <p className="aurelis-status">章節目錄載入中…</p>}
         {story && (
           <ol className="aurelis-chapters">
@@ -66,13 +71,13 @@ export default function SeriesStoryPage() {
                 {chapter.status === "published" ? (
                   <Link className="aurelis-chapter-link" to={`${storyPath}/${chapter.id}`}>
                     <span className="aurelis-chapter-link__number">第 {chapter.id} 章</span>
-                    <span className="aurelis-chapter-link__title">{chapter.title}</span>
+                    <span className="aurelis-chapter-link__title">{preferences.mask && !finished.includes(storyPath + "/" + chapter.id) ? "未讀章節" : chapter.title}</span>
                     <span className="material-symbols-outlined" aria-hidden="true">chevron_right</span>
                   </Link>
                 ) : (
                   <div className="aurelis-chapter-link aurelis-chapter-link--pending">
                     <span className="aurelis-chapter-link__number">第 {chapter.id} 章</span>
-                    <span className="aurelis-chapter-link__title">{chapter.title}</span>
+                    <span className="aurelis-chapter-link__title">{preferences.mask ? "未讀章節" : chapter.title}</span>
                     <span className="aurelis-chapter-link__status">待確認</span>
                   </div>
                 )}

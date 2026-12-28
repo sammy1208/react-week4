@@ -10,8 +10,7 @@ export function useReadingPosition(key: string | null, fromStart: boolean) {
     if (!key || !node) return;
     const blocks = Array.from(node.children);
     const storageKey = key;
-    const tools = node.parentElement?.querySelector(".book-reader__tools");
-    const readingLine = () => (tools?.getBoundingClientRect().height ?? 0) + 8;
+    const readingLine = () => 64;
     if (!blocks.length) return;
     let active = true;
     let timer = 0;

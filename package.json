@@ -11,7 +11,8 @@
     "deploy": "gh-pages -d dist --dotfiles",
     "encrypt:novels": "node scripts/encrypt-novels.cjs",
     "encrypt:series": "node scripts/encrypt-novels.cjs --series-only",
-    "check:novels": "node scripts/check-novels.cjs"
+    "check:novels": "node scripts/check-novels.cjs",
+    "check:library": "node scripts/check-library.cjs"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.1.0",

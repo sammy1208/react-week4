@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import type { ThemeDataset } from "../types/theme";
-import { fetchJson } from "../api/fetchJson";
+import { fetchCatalog } from "../api/catalog";
 
 function BookCard({ title, cover, to, selected, toggle }: {
   title: string;
@@ -11,7 +11,7 @@ function BookCard({ title, cover, to, selected, toggle }: {
   toggle?: () => void;
 }) {
   const face = <>
-    <img src={`${import.meta.env.BASE_URL}img/shelf/${cover}.png`} alt="" />
+    <img src={`${import.meta.env.BASE_URL}img/shelf/${cover}.webp`} alt="" />
     <span className={/^[a-z]+$/i.test(title) ? "latin-title" : title.length > 4 ? "long-title" : ""}>{title}</span>
   </>;
   if (to) return <Link className="shelf-book" to={to}>{face}</Link>;
@@ -24,17 +24,23 @@ function BookCard({ title, cover, to, selected, toggle }: {
 
 export default function HomePage() {
   const [library, setLibrary] = useState<ThemeDataset>();
-  const [openId, setOpenId] = useState("");
+  const [params] = useSearchParams();
+  const [openId, setOpenId] = useState(params.get("theme") ?? "");
   const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const open = library?.themes.find(theme => theme.id === openId);
+  useEffect(() => {
+    if (open && params.get("theme") === open.id) document.getElementById("collection-panel")?.scrollIntoView({block:"center"});
+  }, [open, params]);
 
   useEffect(() => {
-    const controller = new AbortController();
-    fetchJson<ThemeDataset>(`${import.meta.env.BASE_URL}data/themes.json`, controller.signal)
-      .then(setLibrary)
-      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
-    return () => controller.abort();
-  }, []);
+    let active = true;
+    setFailed(false);
+    fetchCatalog<ThemeDataset>("data/themes.json")
+      .then(data => { if (active) setLibrary(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [attempt]);
 
   return (
     <main className="home-page">
@@ -61,7 +67,9 @@ export default function HomePage() {
       </section>
 
       <div className="bookcase">
-        {!library && <p role="status">{failed ? "書架載入失敗，請重新整理。" : "書架載入中…"}</p>}
+        {!library && <p role="status">{failed ? <>書架載入失敗。
+          <button className="book-tool-btn" onClick={() => setAttempt(n => n + 1)}>重試</button>
+        </> : "書架載入中…"}</p>}
         {library && <>
           <section className="shelf originals">
             <h2>原創書庫<small>ORIGINAL WORKS</small></h2>

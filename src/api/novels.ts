@@ -1,5 +1,6 @@
 import { EncryptedContent, NovelsData } from "../types/theme";
 import { fetchJson } from "./fetchJson";
+import { fetchCatalog } from "./catalog";
 
 const BASE_URL = import.meta.env.BASE_URL;
 
@@ -9,7 +10,7 @@ function assetUrl(path: string) {
 }
 
 export async function fetchNovelList(cpKey: string) {
-  return fetchJson<NovelsData[]>(assetUrl(`data/novels/${encodeURIComponent(cpKey)}.json`));
+  return fetchCatalog<NovelsData[]>(`data/novels/${encodeURIComponent(cpKey)}.json`);
 }
 
 export async function fetchEncryptedNovel(novel: Pick<NovelsData, "id" | "contentPath">, signal?: AbortSignal) {
@@ -22,7 +23,7 @@ export async function fetchEncryptedNovel(novel: Pick<NovelsData, "id" | "conten
     contentEnc?: EncryptedContent;
   }>(assetUrl(novel.contentPath), signal);
 
-  if (!data.contentEnc) {
+  if (data.id !== novel.id || !data.contentEnc) {
     throw new Error(`Novel encrypted content missing: ${novel.id}`);
   }
 

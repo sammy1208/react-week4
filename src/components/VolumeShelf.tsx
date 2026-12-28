@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import type { SeriesStory, SeriesVolume } from "../types/series";
 import "../assets/pages/volumeShelf.scss";
+import { useBookshelf } from "../hooks/useBookshelf";
 
 function lastChapter(key: string) {
   try {
@@ -16,6 +17,7 @@ const number = (value: number) => String(value).padStart(3, "0");
 export default function VolumeShelf({ story, volumes }: { story: SeriesStory; volumes: SeriesVolume[] }) {
   const key = story.seriesId + "/" + story.id;
   const path = "/series/" + key;
+  const { preferences, finished } = useBookshelf();
   const images = import.meta.env.BASE_URL + "img/" + story.id + "/";
   const [saved] = useState(() => lastChapter("lastChapter:" + key));
   const published = story.chapters.filter(c => c.status === "published" && c.contentPath);
@@ -83,7 +85,8 @@ export default function VolumeShelf({ story, volumes }: { story: SeriesStory; vo
               </button>
               {entries.length > 0 && <ol>
                 {entries.map(c => {
-                  const text = <><span>{c.id}</span>{c.title}</>;
+                  const done = finished.includes(path + "/" + c.id);
+                  const text = <><span>{c.id}</span>{preferences.mask && !done && c !== current ? "未讀章節" : c.title}{done && " ✓"}</>;
                   return <li key={c.id}>
                     {c.status === "published" && c.contentPath
                       ? <Link ref={requested === c ? currentLink : undefined}

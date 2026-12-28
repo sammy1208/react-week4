@@ -3,7 +3,7 @@
   overflow: hidden;
   background:
     linear-gradient(var(--color-bg-overlay-soft), var(--color-bg-overlay-medium)),
-    url("/img/background01.png") center bottom / cover no-repeat fixed;
+    url("/img/background03.webp") center bottom / cover no-repeat fixed;
   color: var(--color-text-heading);
   font-family: var(--font-family-serif);
   letter-spacing: 0;
@@ -23,7 +23,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/img/banner02.jpg");
+  background-image: url("/img/banner02.webp");
   background-position: center 48%;
   background-repeat: no-repeat;
   background-size: cover;
@@ -166,7 +166,7 @@
     content: "";
     display: block;
     aspect-ratio: 1024 / 40;
-    background: url("/img/shelf/wood.png") center / 100% 100%;
+    background: url("/img/shelf/wood.webp") center / 100% 100%;
   }
 }
 
@@ -180,12 +180,12 @@
     position: absolute;
     inset: 0 0 3.9cqw;
     z-index: -1;
-    background: url("/img/shelf/left.png") left bottom / 11.2% 100% no-repeat,
-      url("/img/shelf/right.png") right bottom / 11% 100% no-repeat;
+    background: url("/img/shelf/left.webp") left bottom / 11.2% 100% no-repeat,
+      url("/img/shelf/right.webp") right bottom / 11% 100% no-repeat;
   }
   &.originals::before {
-    background: url("/img/shelf/lamp.png") left bottom / 23.4% 100% no-repeat,
-      url("/img/shelf/kitten.png") right bottom / 23.4% 100% no-repeat;
+    background: url("/img/shelf/lamp.webp") left bottom / 23.4% 100% no-repeat,
+      url("/img/shelf/kitten.webp") right bottom / 23.4% 100% no-repeat;
   }
   h2 {
     margin: 0;
@@ -202,7 +202,7 @@
       right: 61%;
       width: 10%;
       aspect-ratio: 99/38;
-      background: url("/img/shelf/branch.png") center / contain no-repeat;
+      background: url("/img/shelf/branch.webp") center / contain no-repeat;
       mix-blend-mode: lighten;
     }
     &::after { left: 61%; transform: scaleX(-1); }
@@ -258,7 +258,7 @@
   margin: auto;
   padding: 2.8% 6%;
   background: #05221f;
-  border-image: url("/img/shelf/frame.png") 35 50 32 50 / 24px 36px stretch;
+  border-image: url("/img/shelf/frame.webp") 35 50 32 50 / 24px 36px stretch;
   button {
     background: #05221f;
     color: inherit;

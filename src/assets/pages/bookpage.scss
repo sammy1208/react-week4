@@ -9,7 +9,7 @@
       var(--color-bg-overlay-soft),
       var(--color-bg-overlay-medium)
     ),
-    url("/img/background03.png") center bottom / cover no-repeat fixed;
+    url("/img/background03.webp") center bottom / cover no-repeat fixed;
   font-family: var(--font-family-serif);
 }
 
@@ -34,10 +34,19 @@
 }
 
 .book-reader__tools {
+  flex-wrap: wrap;
   display: flex;
   justify-content: flex-end;
   gap: 12px;
   margin-bottom: 18px;
+}
+.book-tool-btn.bookmark-btn[aria-pressed=true] {
+  background: #f5d493;
+  color: #122520;
+}
+@media (max-width: 440px) {
+  .book-reader .book-reader__tools { gap: 5px; }
+  .book-reader .book-reader__tools .book-tool-btn { padding-inline: 8px; font-size: 14px; }
 }
 
 .book-tool-btn {

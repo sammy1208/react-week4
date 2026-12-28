@@ -55,6 +55,7 @@ export interface Meta {
 }
 
 export interface WordTitleData {
+  art?: string;
   name: string;
   icon?: string;
   cpKey?: string;

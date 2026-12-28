@@ -1,142 +1,75 @@
-import { useEffect, useMemo, useState } from "react";
-import { WordData, WordDataset, WordTitleData } from "../types/theme";
-import { useNavigate } from "react-router-dom";
-import { useParams } from "react-router";
-import Nav from "../components/Nav";
+import { useEffect, useState } from "react";
+import { Link, useParams, useLocation } from "react-router-dom";
+import { CollectionNav, cpPath, Heart, normalize, useFilters } from "../components/CollectionTools";
+import { useWordDataset } from "../hooks/useWordDataset";
+import { useBookshelf } from "../hooks/useBookshelf";
+import { fetchCatalog } from "../api/catalog";
 
-const emptyWord: WordData = {
-  id: "",
-  wordName: "",
-  themeId: "",
-  themeName: "",
-  wordTitle: [],
-};
+type RecordPath = { path: string };
 
-export default function Word() {
-  const navigate = useNavigate();
+export default function WordPage() {
   const { id } = useParams();
-  const decodeId = decodeURIComponent(id || "");
-  const [wordData, setWordData] = useState<WordData[]>([]);
-  const [query, setQuery] = useState("");
-  const [isAscending, setIsAscending] = useState(true);
-  const [cpData, setCpData] = useState<WordData>(emptyWord);
-
-  async function loadWordData() {
-    const res = await fetch("./data/word.json");
-    const data: WordDataset | WordData[] = await res.json();
-    setWordData(Array.isArray(data) ? data : data.words);
-  }
-
+  const location = useLocation();
+  const { words, loading, error, retry } = useWordDataset();
+  const word = words.find(w => w.id === id);
+  const { bookmarks, finished } = useBookshelf();
+  const [entries, setEntries] = useState<RecordPath[]>();
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const { get, set, reset } = useFilters();
   useEffect(() => {
-    loadWordData();
-  }, []);
+    let active = true;
+    setFailed(false);
+    fetchCatalog<RecordPath[]>("data/library-index.json")
+      .then(data => { if (active) setEntries(data); })
+      .catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [attempt]);
 
-  useEffect(() => {
-    if (wordData.length === 0) return;
+  if (error || failed) return <main className="collection"><p role="alert">無法載入分類。
+    <button onClick={error ? retry : () => setAttempt(n => n + 1)}>重試</button></p></main>;
+  if (loading || !entries) return <main className="collection" role="status">分類載入中…</main>;
+  if (!word) return <main className="collection">找不到分類。<Link to="/">返回首頁</Link></main>;
 
-    const found = wordData.find((item) => item.id === decodeId);
-    if (found) {
-      setCpData(found);
-      return;
-    }
+  const done = new Set(finished);
+  const all = word.wordTitle.map((item, i) => {
+    const path = cpPath(item.cpKey ?? "");
+    const articles = item.cpKey ? entries.filter(e => e.path.startsWith(path + "/")) : [];
+    const count = articles.length;
+    const art = item.art ?? (count ? ["quill","feather","wheat"][i % 3] : i % 2 ? "moon" : "cat");
+    return { ...item, art, path, count, read: articles.filter(e => done.has(e.path)).length };
+  });
+  const cards = all.filter(c => normalize(c.name).includes(normalize(get("q"))) &&
+    (!get("saved") || bookmarks.includes(c.path)));
+  cards.sort((a,b) => get("sort") === "name" ? a.name.localeCompare(b.name,"zh-Hant")
+    : get("sort") === "read" ? b.read - a.read : b.count - a.count);
 
-    console.warn("找不到分類資料", decodeId);
-  }, [wordData, decodeId]);
-
-  const filteredTitles = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase();
-    const titles = normalizedQuery
-      ? cpData.wordTitle.filter((item) =>
-          item.name.toLocaleLowerCase().includes(normalizedQuery)
-        )
-      : [...cpData.wordTitle];
-
-    return titles.sort((a, b) =>
-      isAscending
-        ? a.name.localeCompare(b.name, "zh-Hant")
-        : b.name.localeCompare(a.name, "zh-Hant")
-    );
-  }, [cpData.wordTitle, isAscending, query]);
-
-  const handleBookClick = (item: WordTitleData) => {
-    navigate(`/CP/${item.name}`);
-  };
-
-  const pageTitle = cpData.wordName || decodeId;
-
-  return (
-    <main className="word-page">
-      <Nav
-        variant="word"
-        items={[
-          { label: cpData.themeName || "全部分類", icon: "home", to: "/" },
-          { label: pageTitle, current: true },
-        ]}
-      />
-
-      <section className="word-hero" aria-labelledby="word-page-title">
-        <h1 className="word-hero__title" id="word-page-title">
-          {pageTitle}
-        </h1>
-        <div className="word-hero__divider" aria-hidden="true">
-          <span />
-          <span className="material-symbols-outlined">pets</span>
-          <span />
-        </div>
-        <p className="word-hero__subtitle">
-          {cpData.subtitle ?? `收錄${pageTitle}相關的小說與創作筆記`}
-        </p>
-      </section>
-
-      <section className="word-panel" aria-label={`${pageTitle}分類列表`}>
-        <div className="word-toolbar">
-          <label className="word-search">
-            <span className="material-symbols-outlined">search</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="搜尋角色名、配對或關鍵字..."
-            />
-          </label>
-
-          <button
-            className="word-sort"
-            type="button"
-            onClick={() => setIsAscending((prev) => !prev)}
-          >
-            <span className="material-symbols-outlined">filter_alt</span>
-            <span>排序</span>
-            <span className="material-symbols-outlined">
-              {isAscending ? "keyboard_arrow_down" : "keyboard_arrow_up"}
-            </span>
-          </button>
-        </div>
-
-        <ul className="word-list">
-          {filteredTitles.map((item) => (
-            <li key={item.name}>
-              <button
-                className="word-list__item"
-                type="button"
-                onClick={() => handleBookClick(item)}
-              >
-                <span className="material-symbols-outlined word-list__icon">
-                  {item.icon ?? "menu_book"}
-                </span>
-                <span className="word-list__title">{item.name}</span>
-                <span className="material-symbols-outlined word-list__arrow">
-                  chevron_right
-                </span>
-              </button>
-            </li>
-          ))}
-        </ul>
-
-        {filteredTitles.length === 0 && (
-          <p className="word-empty">沒有找到符合「{query}」的項目。</p>
-        )}
-      </section>
-    </main>
-  );
+  return <main className="collection"><section>
+    <CollectionNav word={word} />
+    <h1>{word.wordName}</h1>
+    <p className="collection-count" role="status">{cards.length} 個分類　·　{cards.reduce((n,c) => n + c.count,0)} 篇文章</p>
+    <div className="collection-tools">
+      <input type="search" aria-label="搜尋配對或角色" placeholder="搜尋配對或角色" value={get("q")} onChange={e => set("q", e.target.value)} />
+      <button aria-pressed={!!get("saved")} onClick={() => set("saved",get("saved") ? "" : "1")}>
+        {get("saved") ? "♥" : "♡"} 只看收藏
+      </button>
+      <select aria-label="排序" value={get("sort")} onChange={e => set("sort",e.target.value)}>
+        <option value="">文章數量 ↓</option><option value="name">分類名稱</option><option value="read">已讀篇數 ↓</option>
+      </select>
+    </div>
+    <ul className="index-grid">
+      {cards.map(c => <li key={c.name} style={{backgroundImage: "url(" + import.meta.env.BASE_URL + "img/private/" + c.art + ".webp)"}}>
+        {c.count ? <>
+          <Link to={c.path} state={{ categorySearch: location.search }}>
+            <h2>{c.name}</h2><span>{c.count} 篇</span>
+            <small>已讀 {c.read} / {c.count}</small>
+            <progress aria-label={c.name + " 已讀篇數"} value={c.read} max={c.count} />
+          </Link>
+          <Heart path={c.path} title={c.name} />
+        </> : <div><h2>{c.name}</h2>尚未上架</div>}
+      </li>)}
+    </ul>
+    {!cards.length && <p className="collection-count">沒有符合條件的分類。 <button onClick={reset}>清除篩選</button></p>}
+    <div className="collection-end" aria-hidden="true">✦</div>
+  </section></main>;
 }

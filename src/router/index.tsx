@@ -1,18 +1,29 @@
+import { lazy } from "react";
 import { createHashRouter } from "react-router-dom";
 import FrontLayout from "../layouts/FrontLayout";
 import HomePage from "../pages/HomePage";
-import WordPage from "../pages/WordPage";
-import BookPage from "../pages/BookPage";
-import CompanionPage from "../pages/companionPage";
-import AurelisPage from "../pages/AurelisPage";
-import SeriesStoryPage from "../pages/SeriesStoryPage";
-import SeriesChapterPage from "../pages/SeriesChapterPage";
+const WordPage = lazy(() => import("../pages/WordPage"));
+const LibraryPage = lazy(() => import("../pages/LibraryPage"));
+const BookPage = lazy(() => import("../pages/BookPage"));
+const CompanionPage = lazy(() => import("../pages/CompanionPage"));
+const AurelisPage = lazy(() => import("../pages/AurelisPage"));
+const SeriesStoryPage = lazy(() => import("../pages/SeriesStoryPage"));
+const SeriesChapterPage = lazy(() => import("../pages/SeriesChapterPage"));
 
 const router = createHashRouter([
   {
     path: "/",
     element: <FrontLayout />,
+    errorElement: (
+      <main className="book-status" role="alert">
+        <p>頁面無法顯示，請重新整理或返回書庫。</p>
+        <button className="book-tool-btn" onClick={() => window.location.reload()}>重新整理</button>
+        <a className="book-tool-btn" href={import.meta.env.BASE_URL}>返回書庫</a>
+      </main>
+    ),
     children: [
+      { path: "search", element: <LibraryPage mode="search" /> },
+      { path: "shelf", element: <LibraryPage mode="recent" /> },
       {
         path: "",
         element: <HomePage />,

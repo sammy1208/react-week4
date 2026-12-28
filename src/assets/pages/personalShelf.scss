@@ -1,0 +1,78 @@
+.personal {
+  background: linear-gradient(#031913de,#031913f0),url("/img/background03.webp") center / cover fixed;
+  color: #f5e8ca;
+  min-height: 92vh;
+  padding: 30px 4vw 70px;
+  --gold: #f3cf86;
+  --rule: #b1955f75;
+  section { max-width: 1250px; margin: auto; }
+  button,select { background: transparent; border: 0; cursor: pointer; font: inherit; color: inherit; min-height: 42px; }
+  option { background: #08241e; }
+  :focus-visible { outline: 2px solid var(--gold); }
+  button:hover,button[aria-pressed=true],a:hover { color: var(--gold); }
+  h1 { display: flex; gap: 1em; justify-content: center; align-items: center; font-size: clamp(26px,3.2vw,40px); letter-spacing: .15em; margin-bottom: .65em; }
+  h1::before,h1::after { content: ""; height: 1px; background: var(--gold); width: 12%; }
+  .resume-card {
+    display: grid;
+    grid-template-columns: minmax(90px,15%) 1fr auto;
+    gap: clamp(14px,3vw,48px);
+    align-items: center;
+    border: 1px solid var(--gold);
+    padding: 2% 4%;
+    border-radius: 12px;
+    background: linear-gradient(90deg,#082720 22%,#092820da 55%,transparent),url("/img/banner02.webp") right center / cover;
+    &.knights { background-image: linear-gradient(90deg,#082720 22%,#092820da 55%,transparent),url("/img/knights/hero.jpg"); }
+    h2 { font-size: clamp(21px,3vw,36px); }
+    p { margin: .4em 0; overflow-wrap: anywhere; }
+    progress { width: min(240px,70%); height: 9px; accent-color: var(--gold); }
+    a { align-self: end; color: #1b2316; background: linear-gradient(#fff1c3,#e7b461); border-radius: 7px; padding: .6em 1.1em; font-weight: 700; }
+  }
+  .personal-cover {
+    position: relative;
+    aspect-ratio: 24/31;
+    box-shadow: 0 5px 10px #0008;
+    container-type: inline-size;
+    img { width: 100%; height: 100%; border-radius: 4px; }
+    span { position: absolute; top: 19%; left: 9%; width: 89%; text-align: center; color: #ffe1a0; font-size: 11cqw; text-shadow: 0 1px 3px black; }
+  }
+  nav,.personal-tools, footer { display: flex; align-items: center; }
+  nav { justify-content: space-around; border-bottom: 1px solid var(--rule); }
+  nav a { font-size: clamp(15px,2vw,23px); padding: 18px 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  [aria-current] { color: var(--gold); border-color: var(--gold); }
+  .personal-tools { gap: 10px; padding: 12px 0; }
+  .personal-tools span { margin-right: auto; }
+  .personal-tools button { font-size: 23px; }
+  .personal-empty { text-align: center; padding: 4em 0; }
+  .personal-empty a { display: inline-block; color: var(--gold); margin-top: 1em; }
+  li { position: relative; min-width: 0; }
+  li a { display: block; }
+  h3 { overflow-wrap: anywhere; margin-top: .65em; font-size: 18px; }
+  small { font-size: 14px; color: #d6c49f; display: block; }
+  .personal-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px 2%; }
+  .ribbon { position: absolute; top: -2px; right: 8%; width: 32px; background: #06231bde; clip-path: polygon(0 0,100% 0,100% 100%,50% 79%,0 100%); padding-bottom: 8px; }
+  .ribbon[aria-pressed=true] { color: #39270e; background: var(--gold); }
+  .personal-actions { display: flex; flex-wrap: wrap; gap: 0 10px; }
+  .personal-actions button { font-size: 14px; padding: 0; color: var(--gold); }
+  .personal-list li { padding: 12px 38px 12px 0; border-top: 1px solid var(--rule); }
+  .personal-list .ribbon { right: 0; }
+  .personal-list a { display: grid; grid-template-columns: 64px 1fr; gap: 16px; }
+  .personal-list .personal-actions { margin-left: 80px; }
+  footer { margin-top: 3em; justify-content: flex-end; border-top: 1px solid var(--rule); gap: 15px; padding-top: 12px; flex-wrap: wrap; }
+  [role=status] { font-size: 14px; text-align: right; color: #cfbf9e; }
+  @media(max-width: 960px) { .personal-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+  @media(max-width: 650px) {
+    nav { overflow-x: auto; justify-content: space-between; gap: 16px; }
+    .resume-card {
+      grid-template-columns: 26% 1fr; padding: 14px; font-size: 14px;
+      background-position: 65% center;
+      text-shadow: 0 1px 5px black;
+      a { grid-column: 1/-1; text-align: center; text-shadow: none; }
+    }
+    .personal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
+    .personal-tools { font-size: 15px; gap: 5px; }
+    h3 { font-size: 16px; }
+    .ribbon { right: 4%; width: 26px; min-height: 34px; }
+  }
+}
+.search-actions { display: flex; gap: 6px; }
+@media(max-width: 620px) { .search-actions { flex-direction: column; } }

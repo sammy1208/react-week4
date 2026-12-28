@@ -9,14 +9,16 @@ const volumes = ["一", "二", "三", "四", "五", "六"];
 export default function AurelisPage() {
   const [catalog, setCatalog] = useState<SeriesCatalog | null>(null);
   const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     let active = true;
+    setError("");
     fetchSeriesCatalog("aurelis")
       .then((data) => { if (active) setCatalog(data); })
       .catch(() => { if (active) setError("外傳目錄暫時無法載入。"); });
     return () => { active = false; };
-  }, []);
+  }, [attempt]);
 
   return (
     <main className="aurelis-page">
@@ -55,7 +57,9 @@ export default function AurelisPage() {
           <span className="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
           <h2 id="aurelis-extras-title">外傳與間章</h2>
         </div>
-        {error && <p role="alert">{error}</p>}
+        {error && <p role="alert">{error}
+          <button className="book-tool-btn" onClick={() => setAttempt(n => n + 1)}>重試</button>
+        </p>}
         {!catalog && !error && <p>外傳目錄載入中…</p>}
         {catalog?.stories.length === 0 && <p>外傳尚未上架。</p>}
         <div className="aurelis-stories">
