@@ -1,0 +1,68 @@
+.book-section.volume-reader {
+  --color-text-book-body: #ede6d7;
+  --color-text-book-heading: #ffe5aa;
+  --color-text-book-meta: #d9bc88;
+  --color-border-book-strong: #b39158;
+  --color-bg-book-reader: #101e30;
+  --color-bg-book-tool: #13253b;
+  --color-bg-book-tool-hover: #263e57;
+  --color-text-accent: #f6d393;
+  --color-text-title: #fff3da;
+  background: radial-gradient(ellipse at top, #1b344c, #050f1e 70%) fixed;
+  overflow: clip;
+  .ny-breadcrumb {
+    width: min(940px, 100%);
+    gap: 10px;
+    flex-wrap: wrap;
+    font-size: clamp(14px, 2vw, 18px);
+    .material-symbols-outlined { display: none; }
+    .ny-breadcrumb__item + .ny-breadcrumb__item::before {
+      content: "›";
+      color: #b39158;
+    }
+  }
+
+  .book-reader {
+    width: min(940px, 100%);
+    border-color: #ac8b556b;
+    box-shadow: 0 14px 42px #01060f80;
+  }
+  .book-reader__tools {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    align-items: center;
+    justify-content: space-between;
+    background: #101e30f5;
+    padding: 6px 0;
+    border-bottom: 1px solid #b3915855;
+  }
+  .book-tool-btn { color: #ffe1a6; font-size: 15px; }
+  .book-reader__header { text-align: center; padding-top: 1em; }
+  .book-title { margin-top: .4em; line-height: 1.45; }
+  .book-reader__header::after {
+    content: "✦";
+    display: block;
+    width: 180px;
+    margin: 1.2em auto 0;
+    color: #d9bc88;
+    background: linear-gradient(90deg,transparent,#ab8b54 36%,transparent 36% 64%,#ab8b54 64%,transparent) center / 100% 1px no-repeat;
+  }
+  .book-article { width: min(100%, 36em); overflow-wrap: anywhere; }
+  .book-article blockquote { border-left: 2px solid #b39158; padding-left: 1em; color: #edd6ac; }
+  .aurelis-chapter-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: start;
+    gap: 6px;
+    border-color: #b391586b;
+    a { padding: 10px 2px; }
+    a:last-child { text-align: right; }
+    small { display: block; color: #e0d4c1; font-size: .85em; margin-top: .5em; line-height: 1.6; }
+  }
+  @media (max-width: 560px) {
+    padding-inline: 0;
+    .book-reader { border-inline: none; border-radius: 0; }
+    .ny-breadcrumb { padding-inline: 14px; }
+  }
+}

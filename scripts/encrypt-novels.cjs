@@ -257,7 +257,7 @@ function encryptSeries(catalogs, encryptionCache, nextCacheEntries, counters, ac
         publishedCount: chapters.filter((chapter) => chapter.status === "published").length,
       };
       stories.push(summary);
-      const metadata = { ...summary, seriesId: series.id, seriesTitle: series.title, chapters };
+      const metadata = { ...summary, seriesId: series.id, seriesTitle: series.title, volumes: story.volumes, chapters };
       if (writeTextIfChanged(path.join(outputDirectory, `${story.id}.json`), serializeJson(metadata))) {
         counters.metadata += 1;
       }

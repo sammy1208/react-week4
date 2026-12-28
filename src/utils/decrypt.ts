@@ -1,171 +1,34 @@
-import { scrypt } from "scrypt-js";
-import { EncryptedContent, EncryptedContentV2 } from "../types/theme";
+import { EncryptedContent } from "../types/theme";
+import { NovelDecryptionError } from "./decryptionErrors";
 
-const textEncoder = new TextEncoder();
-const textDecoder = new TextDecoder();
+export { NovelDecryptionError } from "./decryptionErrors";
 
-export class NovelDecryptionError extends Error {
-  constructor() {
-    super("小說密碼錯誤或加密內容已損毀");
-    this.name = "NovelDecryptionError";
-  }
-}
+export function decryptContent(content: EncryptedContent, password: string, signal?: AbortSignal): Promise<string> {
+  if (!password) return Promise.reject(new NovelDecryptionError());
+  if (signal?.aborted) return Promise.reject(new DOMException("Aborted", "AbortError"));
 
-function hexToBytes(hex: string) {
-  if (!hex || hex.length % 2 !== 0 || !/^[0-9a-f]+$/i.test(hex)) {
-    throw new NovelDecryptionError();
-  }
-
-  return Uint8Array.from(
-    hex.match(/.{2}/g)!.map((byte) => Number.parseInt(byte, 16)),
-  );
-}
-
-function base64ToBytes(base64: string) {
-  try {
-    const binary = window.atob(base64);
-    return Uint8Array.from(binary, (character) => character.charCodeAt(0));
-  } catch {
-    throw new NovelDecryptionError();
-  }
-}
-
-function concatBytes(...arrays: Uint8Array[]) {
-  const result = new Uint8Array(
-    arrays.reduce((total, array) => total + array.length, 0),
-  );
-  let offset = 0;
-
-  for (const array of arrays) {
-    result.set(array, offset);
-    offset += array.length;
-  }
-
-  return result;
-}
-
-async function deriveKey(
-  password: string,
-  salt: Uint8Array,
-  N: number,
-  r: number,
-  p: number,
-  keyLength: number,
-) {
-  const key = await scrypt(
-    textEncoder.encode(password),
-    salt,
-    N,
-    r,
-    p,
-    keyLength,
-  );
-
-  return Uint8Array.from(key);
-}
-
-function isV2Payload(content: EncryptedContent): content is EncryptedContentV2 {
-  return (
-    typeof content === "object" &&
-    content !== null &&
-    content.version === 2 &&
-    content.algorithm === "AES-256-GCM" &&
-    content.kdf?.name === "scrypt" &&
-    content.kdf.N === 16384 &&
-    content.kdf.r === 8 &&
-    content.kdf.p === 1 &&
-    content.kdf.keyLength === 32 &&
-    typeof content.kdf.salt === "string" &&
-    typeof content.iv === "string" &&
-    typeof content.ciphertext === "string" &&
-    typeof content.authTag === "string"
-  );
-}
-
-async function decryptV2(payload: EncryptedContentV2, password: string) {
-  const salt = base64ToBytes(payload.kdf.salt);
-  const iv = base64ToBytes(payload.iv);
-  const ciphertext = base64ToBytes(payload.ciphertext);
-  const authTag = base64ToBytes(payload.authTag);
-  if (salt.length !== 16 || iv.length !== 12 || authTag.length !== 16) {
-    throw new NovelDecryptionError();
-  }
-  const keyBytes = await deriveKey(
-    password,
-    salt,
-    payload.kdf.N,
-    payload.kdf.r,
-    payload.kdf.p,
-    payload.kdf.keyLength,
-  );
-  const cryptoKey = await crypto.subtle.importKey(
-    "raw",
-    keyBytes,
-    { name: "AES-GCM" },
-    false,
-    ["decrypt"],
-  );
-  const decrypted = await crypto.subtle.decrypt(
-    {
-      name: "AES-GCM",
-      iv,
-      tagLength: 128,
-    },
-    cryptoKey,
-    concatBytes(ciphertext, authTag),
-  );
-
-  return textDecoder.decode(decrypted);
-}
-
-async function decryptLegacy(content: string, password: string) {
-  const [ivHex, dataHex, ...unexpected] = content.split(":");
-  if (!ivHex || !dataHex || unexpected.length > 0) {
-    throw new NovelDecryptionError();
-  }
-
-  const keyBytes = await deriveKey(
-    password,
-    textEncoder.encode("salt"),
-    16384,
-    8,
-    1,
-    32,
-  );
-  const cryptoKey = await crypto.subtle.importKey(
-    "raw",
-    keyBytes,
-    { name: "AES-CBC" },
-    false,
-    ["decrypt"],
-  );
-  const decrypted = await crypto.subtle.decrypt(
-    { name: "AES-CBC", iv: hexToBytes(ivHex) },
-    cryptoKey,
-    hexToBytes(dataHex),
-  );
-
-  return textDecoder.decode(decrypted);
-}
-
-export async function decryptContent(
-  content: EncryptedContent,
-  password: string,
-) {
-  if (!password) throw new NovelDecryptionError();
-
-  try {
-    if (isV2Payload(content)) {
-      return await decryptV2(content, password);
+  return new Promise((resolve, reject) => {
+    // Run scrypt continuously off the UI thread, without hundreds of timer waits.
+    const worker = new Worker(new URL("./decrypt.worker.ts", import.meta.url), { type: "module" });
+    const finish = (error?: Error, text?: string) => {
+      clearTimeout(timer);
+      signal?.removeEventListener("abort", abort);
+      worker.terminate();
+      if (error) reject(error);
+      else resolve(text ?? "");
+    };
+    const abort = () => finish(new DOMException("Aborted", "AbortError"));
+    const timer = setTimeout(() => finish(new Error("解密逾時，請重試。")), 20000);
+    signal?.addEventListener("abort", abort, { once: true });
+    worker.onmessage = (event: MessageEvent<{ ok: boolean; text?: string; invalidContent?: boolean }>) => {
+      if (event.data.ok) finish(undefined, event.data.text);
+      else finish(event.data.invalidContent ? new NovelDecryptionError() : new Error("解密失敗，請重試。"));
+    };
+    worker.onerror = () => finish(new Error("無法啟動正文解密，請重新整理後重試。"));
+    try {
+      worker.postMessage({ content, password });
+    } catch {
+      finish(new Error("無法啟動正文解密，請重試。"));
     }
-
-    if (typeof content === "string") {
-      return await decryptLegacy(content, password);
-    }
-
-    throw new NovelDecryptionError();
-  } catch (error) {
-    if (error instanceof NovelDecryptionError) throw error;
-    throw new NovelDecryptionError();
-  }
+  });
 }

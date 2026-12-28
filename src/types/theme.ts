@@ -1,4 +1,5 @@
 export interface ThemeData {
+  cover: string;
   id: string;
   themeName: string;
   description: string;
@@ -13,6 +14,7 @@ export interface QuickLinkData {
 }
 
 export interface ThemeDataset {
+  originals: { title: string; cover: string; to?: string }[];
   quickLinks: QuickLinkData[];
   themes: ThemeData[];
 }

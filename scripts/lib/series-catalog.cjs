@@ -26,8 +26,19 @@ function resolveInside(parent, target) {
   return resolved;
 }
 
-function stripEditorialHeader(markdown, chapter) {
+function stripEditorialHeader(markdown, chapter, volume) {
   const lines = markdown.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").split("\n");
+  if (volume) {
+    const heading = `# ${volume.label}・${chapter.chapterLabel}｜${chapter.title}`;
+    if (!/^第[一二三四五六七八九十百千零〇]+章$/.test(chapter.chapterLabel) || lines[0] !== heading) {
+      throw new Error(`分卷章節標題不符：${chapter.sourceFile}`);
+    }
+    const body = lines.slice(1).join("\n").trim();
+    if (!body || /^>\s*章節狀態\s*[：:]/.test(body)) {
+      throw new Error(`分卷正文缺失或含編輯標頭：${chapter.sourceFile}`);
+    }
+    return body;
+  }
   if (lines[0] !== `# 第 ${chapter.id} 章｜${chapter.title}`) {
     throw new Error(`章節標題不符：${chapter.sourceFile}`);
   }
@@ -82,8 +93,25 @@ function loadSeriesCatalogs(rootDir) {
           }
 
           const ids = new Set();
+          if (story.volumes !== undefined) {
+            if (!Array.isArray(story.volumes) || !story.volumes.length) throw new Error(`缺少分卷：${name}`);
+            let start = 1;
+            for (const volume of story.volumes) {
+              assertText(volume.label, "卷次");
+              assertText(volume.numeral, "卷號");
+              assertId(volume.cover, "封面代號");
+              if (volume.start !== start || !Number.isInteger(volume.end) || volume.end < start) {
+                throw new Error(`分卷章號不連續：${name}`);
+              }
+              start = volume.end + 1;
+            }
+          }
           const chapters = story.chapters.map((chapter) => {
             assertId(chapter.id, "章節代號");
+            const volume = story.volumes?.find(v => Number(chapter.id) >= v.start && Number(chapter.id) <= v.end);
+            if (story.volumes && !volume) {
+              throw new Error(`找不到章節所屬卷次：${chapter.id}`);
+            }
             assertText(chapter.title, "章節名稱");
             if (ids.has(chapter.id)) throw new Error(`重複章節代號：${story.id}/${chapter.id}`);
             ids.add(chapter.id);
@@ -94,7 +122,7 @@ function loadSeriesCatalogs(rootDir) {
             }
             assertText(chapter.sourceFile, "正文檔案");
             const sourcePath = resolveInside(sourceDirectory, path.resolve(rootDir, chapter.sourceFile));
-            const plaintext = stripEditorialHeader(fs.readFileSync(sourcePath, "utf8"), chapter);
+            const plaintext = stripEditorialHeader(fs.readFileSync(sourcePath, "utf8"), chapter, volume);
             return { ...base, status: "published", plaintext };
           });
 
@@ -103,6 +131,7 @@ function loadSeriesCatalogs(rootDir) {
             title: story.title,
             category: story.category,
             description: story.description,
+            volumes: story.volumes,
             order: story.order ?? 0,
             chapters,
           };

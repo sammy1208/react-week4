@@ -37,3 +37,9 @@
 - `index.json` 設定系列名稱和正式正文資料夾。其餘 JSON 都會自動視為作品資料，不必額外登錄作品清單。
 - `public/data/series/` 和 `public/novels/encrypted/` 為產出檔，請修改來源資料後重新加密。
 - `src/novels/` 原文依現有 `.gitignore` 保留在本機。
+
+## 分卷作品
+
+王立騎士團 AU 使用 `src/series/aurelis-au/knights.json`。依 `volumes` 的起訖章號分卷，章號跨卷連續。正式原稿位於 `src/novels/Aurelis-AU/knights/001.md` 等檔案。
+
+分卷稿件保留原始章首，例如 `# 第一卷・第一章｜麥穗旅店的深夜`。章節資料的 `chapterLabel` 填入「第一章」。加密時核對卷次、章次與章名，只移除章首，保留正文及章末。分卷原稿不放編輯資料區塊。

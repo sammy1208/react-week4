@@ -1,4 +1,5 @@
 import { EncryptedContent, NovelsData } from "../types/theme";
+import { fetchJson } from "./fetchJson";
 
 const BASE_URL = import.meta.env.BASE_URL;
 
@@ -8,30 +9,18 @@ function assetUrl(path: string) {
 }
 
 export async function fetchNovelList(cpKey: string) {
-  const res = await fetch(assetUrl(`data/novels/${encodeURIComponent(cpKey)}.json`));
-
-  if (!res.ok) {
-    throw new Error(`Novel list not found: ${cpKey}`);
-  }
-
-  return (await res.json()) as NovelsData[];
+  return fetchJson<NovelsData[]>(assetUrl(`data/novels/${encodeURIComponent(cpKey)}.json`));
 }
 
-export async function fetchEncryptedNovel(novel: Pick<NovelsData, "id" | "contentPath">) {
+export async function fetchEncryptedNovel(novel: Pick<NovelsData, "id" | "contentPath">, signal?: AbortSignal) {
   if (!novel.contentPath) {
     throw new Error(`Novel content path not found: ${novel.id}`);
   }
 
-  const res = await fetch(assetUrl(novel.contentPath));
-
-  if (!res.ok) {
-    throw new Error(`Novel content not found: ${novel.contentPath}`);
-  }
-
-  const data = (await res.json()) as {
+  const data = await fetchJson<{
     id: string;
     contentEnc?: EncryptedContent;
-  };
+  }>(assetUrl(novel.contentPath), signal);
 
   if (!data.contentEnc) {
     throw new Error(`Novel encrypted content missing: ${novel.id}`);

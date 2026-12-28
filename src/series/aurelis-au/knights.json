@@ -1,0 +1,692 @@
+{
+  "id": "knights",
+  "title": "王立騎士團 AU",
+  "category": "騎士團",
+  "description": "席拉在王都的故事，從麥穗旅店的一個深夜開始。",
+  "volumes": [
+    {
+      "label": "第一卷",
+      "numeral": "I",
+      "title": "留在王都的理由",
+      "cover": "1",
+      "start": 1,
+      "end": 26
+    },
+    {
+      "label": "第二卷",
+      "numeral": "II",
+      "title": "還沒說出口的話",
+      "cover": "2",
+      "start": 27,
+      "end": 56
+    },
+    {
+      "label": "第三卷",
+      "numeral": "III",
+      "title": "與你相處的日子",
+      "cover": "3",
+      "start": 57,
+      "end": 85
+    },
+    {
+      "label": "第四卷",
+      "numeral": "IV",
+      "title": "重逢與未完的戀歌",
+      "cover": "4",
+      "start": 86,
+      "end": 108
+    },
+    {
+      "label": "第五卷",
+      "numeral": "V",
+      "title": "獻給你的榮耀",
+      "cover": "5",
+      "start": 109,
+      "end": 130
+    },
+    {
+      "label": "第六卷",
+      "numeral": "VI",
+      "title": "契約之外的約定",
+      "cover": "6",
+      "start": 131,
+      "end": 165
+    },
+    {
+      "label": "第七卷",
+      "numeral": "VII",
+      "title": "把心意交給你",
+      "cover": "7",
+      "start": 166,
+      "end": 186
+    },
+    {
+      "label": "第八卷",
+      "numeral": "VIII",
+      "title": "與過去告別以後",
+      "cover": "8",
+      "start": 187,
+      "end": 206
+    },
+    {
+      "label": "第九卷",
+      "numeral": "IX",
+      "title": "讓我找到你",
+      "cover": "9",
+      "start": 207,
+      "end": 243
+    },
+    {
+      "label": "第十卷",
+      "numeral": "X",
+      "title": "",
+      "cover": "10",
+      "start": 244,
+      "end": 249
+    }
+  ],
+  "chapters": [
+    {
+      "id": "001",
+      "chapterLabel": "第一章",
+      "title": "麥穗旅店的深夜",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/001.md"
+    },
+    {
+      "id": "002",
+      "chapterLabel": "第二章",
+      "title": "騎士團的臨時職員",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/002.md"
+    },
+    {
+      "id": "003",
+      "chapterLabel": "第三章",
+      "title": "文書部的第一天",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/003.md"
+    },
+    {
+      "id": "004",
+      "chapterLabel": "第四章",
+      "title": "午餐多了一個人",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/004.md"
+    },
+    {
+      "id": "005",
+      "chapterLabel": "第五章",
+      "title": "你最近心情很好？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/005.md"
+    },
+    {
+      "id": "006",
+      "chapterLabel": "第六章",
+      "title": "藥劑室的午後",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/006.md"
+    },
+    {
+      "id": "007",
+      "chapterLabel": "第七章",
+      "title": "古物店打烊之後",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/007.md"
+    },
+    {
+      "id": "008",
+      "chapterLabel": "第八章",
+      "title": "休假日的邀請",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/008.md"
+    },
+    {
+      "id": "009",
+      "chapterLabel": "第九章",
+      "title": "那座湖的方向",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/009.md"
+    },
+    {
+      "id": "010",
+      "chapterLabel": "第十章",
+      "title": "送錯地方的信",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/010.md"
+    },
+    {
+      "id": "011",
+      "chapterLabel": "第十一章",
+      "title": "騎士的勝負",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/011.md"
+    },
+    {
+      "id": "012",
+      "chapterLabel": "第十二章",
+      "title": "原本只有兩個人",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/012.md"
+    },
+    {
+      "id": "013",
+      "chapterLabel": "第十三章",
+      "title": "藥劑室裡的小偷",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/013.md"
+    },
+    {
+      "id": "014",
+      "chapterLabel": "第十四章",
+      "title": "第一份薪水",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/014.md"
+    },
+    {
+      "id": "015",
+      "chapterLabel": "第十五章",
+      "title": "薇拉小姐的隨行者",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/015.md"
+    },
+    {
+      "id": "016",
+      "chapterLabel": "第十六章",
+      "title": "今晚留下來吃飯",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/016.md"
+    },
+    {
+      "id": "017",
+      "chapterLabel": "第十七章",
+      "title": "這次換我約你",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/017.md"
+    },
+    {
+      "id": "018",
+      "chapterLabel": "第十八章",
+      "title": "今晚不打算早回去",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/018.md"
+    },
+    {
+      "id": "019",
+      "chapterLabel": "第十九章",
+      "title": "有一點不一樣",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/019.md"
+    },
+    {
+      "id": "020",
+      "chapterLabel": "第二十章",
+      "title": "消失的拍賣品",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/020.md"
+    },
+    {
+      "id": "021",
+      "chapterLabel": "第二十一章",
+      "title": "西郊馬術場的意外",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/021.md"
+    },
+    {
+      "id": "022",
+      "chapterLabel": "第二十二章",
+      "title": "最後一箱文件",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/022.md"
+    },
+    {
+      "id": "023",
+      "chapterLabel": "第二十三章",
+      "title": "散場以後",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/023.md"
+    },
+    {
+      "id": "024",
+      "chapterLabel": "第二十四章",
+      "title": "還沒說出口的話",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/024.md"
+    },
+    {
+      "id": "025",
+      "chapterLabel": "第二十五章",
+      "title": "不請自來的客人",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/025.md"
+    },
+    {
+      "id": "026",
+      "chapterLabel": "第二十六章",
+      "title": "差一點就走了",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/026.md"
+    },
+    {
+      "id": "027",
+      "chapterLabel": "第二十七章",
+      "title": "歡迎入住！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/027.md"
+    },
+    {
+      "id": "028",
+      "chapterLabel": "第二十八章",
+      "title": "騎士團開放日・上",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/028.md"
+    },
+    {
+      "id": "029",
+      "chapterLabel": "第二十九章",
+      "title": "騎士團開放日・下",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/029.md"
+    },
+    {
+      "id": "030",
+      "chapterLabel": "第三十章",
+      "title": "今天沒有特別的安排",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/030.md"
+    },
+    {
+      "id": "031",
+      "chapterLabel": "第三十一章",
+      "title": "今晚的舞伴",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/031.md"
+    },
+    {
+      "id": "032",
+      "chapterLabel": "第三十二章",
+      "title": "一個沒有計畫的週末",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/032.md"
+    },
+    {
+      "id": "033",
+      "chapterLabel": "第三十三章",
+      "title": "今天不准談公事",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/033.md"
+    },
+    {
+      "id": "034",
+      "chapterLabel": "第三十四章",
+      "title": "醫生也有不想見的人",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/034.md"
+    },
+    {
+      "id": "035",
+      "chapterLabel": "第三十五章",
+      "title": "團長的私人晚餐",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/035.md"
+    },
+    {
+      "id": "036",
+      "chapterLabel": "第三十六章",
+      "title": "少了一句邀請",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/036.md"
+    },
+    {
+      "id": "037",
+      "chapterLabel": "第三十七章",
+      "title": "舊星圖上的那座塔",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/037.md"
+    },
+    {
+      "id": "038",
+      "chapterLabel": "第三十八章",
+      "title": "工坊街的濃煙",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/038.md"
+    },
+    {
+      "id": "039",
+      "chapterLabel": "第三十九章",
+      "title": "這個箱子不能亂搬！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/039.md"
+    },
+    {
+      "id": "040",
+      "chapterLabel": "第四十章",
+      "title": "社交季開始了",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/040.md"
+    },
+    {
+      "id": "041",
+      "chapterLabel": "第四十一章",
+      "title": "今天來了一位奇怪的訪客",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/041.md"
+    },
+    {
+      "id": "042",
+      "chapterLabel": "第四十二章",
+      "title": "春天的邀請",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/042.md"
+    },
+    {
+      "id": "043",
+      "chapterLabel": "第四十三章",
+      "title": "花房裡的下午茶",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/043.md"
+    },
+    {
+      "id": "044",
+      "chapterLabel": "第四十四章",
+      "title": "今天下班以後有空嗎？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/044.md"
+    },
+    {
+      "id": "045",
+      "chapterLabel": "第四十五章",
+      "title": "今天算是約會嗎？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/045.md"
+    },
+    {
+      "id": "046",
+      "chapterLabel": "第四十六章",
+      "title": "梅倫家的兩位先生",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/046.md"
+    },
+    {
+      "id": "047",
+      "chapterLabel": "第四十七章",
+      "title": "三位客人，一張椅子",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/047.md"
+    },
+    {
+      "id": "048",
+      "chapterLabel": "第四十八章",
+      "title": "春天的野草有點忙",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/048.md"
+    },
+    {
+      "id": "049",
+      "chapterLabel": "第四十九章",
+      "title": "今晚由我送您回去",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/049.md"
+    },
+    {
+      "id": "050",
+      "chapterLabel": "第五十章",
+      "title": "星光落下的地方",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/050.md"
+    },
+    {
+      "id": "051",
+      "chapterLabel": "第五十一章",
+      "title": "再逛一間就好",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/051.md"
+    },
+    {
+      "id": "052",
+      "chapterLabel": "第五十二章",
+      "title": "重新開門的第一天",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/052.md"
+    },
+    {
+      "id": "053",
+      "chapterLabel": "第五十三章",
+      "title": "我不要總有一天",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/053.md"
+    },
+    {
+      "id": "054",
+      "chapterLabel": "第五十四章",
+      "title": "今晚誰都別想準時下班！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/054.md"
+    },
+    {
+      "id": "055",
+      "chapterLabel": "第五十五章",
+      "title": "今晚，整座王都都亮了",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/055.md"
+    },
+    {
+      "id": "056",
+      "chapterLabel": "第五十六章",
+      "title": "在妳出發以前",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/056.md"
+    },
+    {
+      "id": "057",
+      "chapterLabel": "第五十七章",
+      "title": "公主殿下的一生請求",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/057.md"
+    },
+    {
+      "id": "058",
+      "chapterLabel": "第五十八章",
+      "title": "王宮裡有兩隻不能抓的動物！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/058.md"
+    },
+    {
+      "id": "059",
+      "chapterLabel": "第五十九章",
+      "title": "殿下，和您訂婚的人在那裡！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/059.md"
+    },
+    {
+      "id": "060",
+      "chapterLabel": "第六十章",
+      "title": "沒有你的這幾天",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/060.md"
+    },
+    {
+      "id": "061",
+      "chapterLabel": "第六十一章",
+      "title": "新家裡的第一場災難",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/061.md"
+    },
+    {
+      "id": "062",
+      "chapterLabel": "第六十二章",
+      "title": "薇拉小姐，這次真的只是出遠門",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/062.md"
+    },
+    {
+      "id": "063",
+      "chapterLabel": "第六十三章",
+      "title": "今晚只是普通聚餐！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/063.md"
+    },
+    {
+      "id": "064",
+      "chapterLabel": "第六十四章",
+      "title": "公主殿下，草莓塔不能當作理由！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/064.md"
+    },
+    {
+      "id": "065",
+      "chapterLabel": "第六十五章",
+      "title": "你不是已經拒絕我了嗎？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/065.md"
+    },
+    {
+      "id": "066",
+      "chapterLabel": "第六十六章",
+      "title": "請把我當成大人！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/066.md"
+    },
+    {
+      "id": "067",
+      "chapterLabel": "第六十七章",
+      "title": "天亮以後",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/067.md"
+    },
+    {
+      "id": "068",
+      "chapterLabel": "第六十八章",
+      "title": "白榆渡的舊日紀錄",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/068.md"
+    },
+    {
+      "id": "069",
+      "chapterLabel": "第六十九章",
+      "title": "找到之後",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/069.md"
+    },
+    {
+      "id": "070",
+      "chapterLabel": "第七十章",
+      "title": "騎士才不會這樣談戀愛！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/070.md"
+    },
+    {
+      "id": "071",
+      "chapterLabel": "第七十一章",
+      "title": "今晚的月光花不開了！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/071.md"
+    },
+    {
+      "id": "072",
+      "chapterLabel": "第七十二章",
+      "title": "新家的午後茶會",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/072.md"
+    },
+    {
+      "id": "073",
+      "chapterLabel": "第七十三章",
+      "title": "艾德凡家的秘密",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/073.md"
+    },
+    {
+      "id": "074",
+      "chapterLabel": "第七十四章",
+      "title": "今天的風很適合放風箏",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/074.md"
+    },
+    {
+      "id": "075",
+      "chapterLabel": "第七十五章",
+      "title": "還有很多地方沒去",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/075.md"
+    },
+    {
+      "id": "076",
+      "chapterLabel": "第七十六章",
+      "title": "曼蒂寄來了一箱什麼東西？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/076.md"
+    },
+    {
+      "id": "077",
+      "chapterLabel": "第七十七章",
+      "title": "今晚有空嗎？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/077.md"
+    },
+    {
+      "id": "078",
+      "chapterLabel": "第七十八章",
+      "title": "久違的王都",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/078.md"
+    },
+    {
+      "id": "079",
+      "chapterLabel": "第七十九章",
+      "title": "說好的友誼賽呢？",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/079.md"
+    },
+    {
+      "id": "080",
+      "chapterLabel": "第八十章",
+      "title": "關於追求這件事",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/080.md"
+    },
+    {
+      "id": "081",
+      "chapterLabel": "第八十一章",
+      "title": "誰知道會變成這樣",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/081.md"
+    },
+    {
+      "id": "082",
+      "chapterLabel": "第八十二章",
+      "title": "今天換我來",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/082.md"
+    },
+    {
+      "id": "083",
+      "chapterLabel": "第八十三章",
+      "title": "今天誰都別想保持乾爽！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/083.md"
+    },
+    {
+      "id": "084",
+      "chapterLabel": "第八十四章",
+      "title": "今晚我們是壞人！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/084.md"
+    },
+    {
+      "id": "085",
+      "chapterLabel": "第八十五章",
+      "title": "下次見，王都！",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/085.md"
+    },
+    {
+      "id": "086",
+      "chapterLabel": "第八十六章",
+      "title": "北境來的提案",
+      "status": "published",
+      "sourceFile": "src/novels/Aurelis-AU/knights/086.md"
+    }
+  ]
+}

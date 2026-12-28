@@ -1,5 +1,6 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
 import { EncryptedContent } from "../types/theme";
+import { fetchJson } from "../api/fetchJson";
 import { decryptContent, NovelDecryptionError } from "../utils/decrypt";
 import {
   getStoredPassword,
@@ -16,25 +17,17 @@ type PasswordGateProps = {
 
 type GateStatus = "checking" | "locked" | "unlocked";
 
-async function verifyPassword(password: string) {
-  const response = await fetch(`${BASE_URL}security/novel-access.json`, {
-    cache: "no-store",
-  });
-
-  if (!response.ok) {
-    throw new Error("access-verifier-unavailable");
-  }
-
-  const data = (await response.json()) as {
+async function verifyPassword(password: string, signal?: AbortSignal) {
+  const data = await fetchJson<{
     id?: string;
     contentEnc?: EncryptedContent;
-  };
+  }>(`${BASE_URL}security/novel-access.json`, signal);
 
   if (!data.contentEnc) {
     throw new Error("access-verifier-invalid");
   }
 
-  const plaintext = await decryptContent(data.contentEnc, password);
+  const plaintext = await decryptContent(data.contentEnc, password, signal);
   if (plaintext !== ACCESS_SENTINEL) {
     throw new NovelDecryptionError();
   }
@@ -48,6 +41,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
 
   useEffect(() => {
     let cancelled = false;
+    const controller = new AbortController();
     const storedPassword = getStoredPassword();
 
     async function restoreSession() {
@@ -57,7 +51,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
       }
 
       try {
-        await verifyPassword(storedPassword);
+        await verifyPassword(storedPassword, controller.signal);
         if (!cancelled) setStatus("unlocked");
       } catch {
         if (!cancelled) setStatus("locked");
@@ -67,6 +61,7 @@ export default function PasswordGate({ children }: PasswordGateProps) {
     restoreSession();
     return () => {
       cancelled = true;
+      controller.abort();
     };
   }, []);
 

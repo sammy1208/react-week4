@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fetchSeriesStory } from "../api/series";
 import Nav from "../components/Nav";
+import VolumeShelf from "../components/VolumeShelf";
 import { SeriesStory } from "../types/series";
 
 export default function SeriesStoryPage() {
@@ -28,6 +29,9 @@ export default function SeriesStoryPage() {
   }, [seriesId, storyId]);
 
   const publishedCount = story?.chapters.filter((chapter) => chapter.status === "published").length ?? 0;
+  if (story?.volumes?.length) {
+    return <VolumeShelf key={storyPath} story={story} volumes={story.volumes} />;
+  }
 
   return (
     <main className="aurelis-page">

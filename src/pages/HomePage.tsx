@@ -1,35 +1,40 @@
 import { useEffect, useState } from "react";
-import { QuickLinkData, ThemeData, ThemeDataset } from "../types/theme";
-import { useNavigate } from "react-router-dom";
-import Nav from "../components/Nav";
+import { Link } from "react-router-dom";
+import type { ThemeDataset } from "../types/theme";
+import { fetchJson } from "../api/fetchJson";
 
-const getIconSrc = (fileName: string) => `/react-week4/img/${fileName}`;
+function BookCard({ title, cover, to, selected, toggle }: {
+  title: string;
+  cover: string;
+  to?: string;
+  selected?: boolean;
+  toggle?: () => void;
+}) {
+  const face = <>
+    <img src={`${import.meta.env.BASE_URL}img/shelf/${cover}.png`} alt="" />
+    <span className={/^[a-z]+$/i.test(title) ? "latin-title" : title.length > 4 ? "long-title" : ""}>{title}</span>
+  </>;
+  if (to) return <Link className="shelf-book" to={to}>{face}</Link>;
+  if (!toggle) return <div className="shelf-book"><small>尚未上架</small>{face}</div>;
+  return (
+    <button className="shelf-book" type="button" onClick={toggle}
+      aria-expanded={selected} aria-controls={selected ? "collection-panel" : undefined}>{face}</button>
+  );
+}
 
 export default function HomePage() {
-  const [themeData, setThemeData] = useState<ThemeData[]>([]);
-  const [quickLinks, setQuickLinks] = useState<QuickLinkData[]>([]);
-  const navigate = useNavigate();
+  const [library, setLibrary] = useState<ThemeDataset>();
+  const [openId, setOpenId] = useState("");
+  const [failed, setFailed] = useState(false);
+  const open = library?.themes.find(theme => theme.id === openId);
 
   useEffect(() => {
-    loadThemes();
+    const controller = new AbortController();
+    fetchJson<ThemeDataset>(`${import.meta.env.BASE_URL}data/themes.json`, controller.signal)
+      .then(setLibrary)
+      .catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
   }, []);
-
-  async function loadThemes() {
-    try {
-      const res = await fetch("./data/themes.json");
-      if (!res.ok) throw new Error("無法載入主題資料");
-      const json: ThemeDataset | ThemeData[] = await res.json();
-
-      setThemeData(Array.isArray(json) ? json : json.themes);
-      setQuickLinks(Array.isArray(json) ? [] : json.quickLinks);
-    } catch (error) {
-      alert(`無法載入主題資料：${error}`);
-    }
-  }
-
-  const handleThemeClick = (id: string) => {
-    navigate(`/word/${id}`);
-  };
 
   return (
     <main className="home-page">
@@ -55,70 +60,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-library" aria-label="書庫分類">
-        <div className="home-library__inner">
-          <article className="home-series-card">
-            <div className="home-series-card__icon" aria-hidden="true">
-              <span className="material-symbols-outlined">auto_stories</span>
+      <div className="bookcase">
+        {!library && <p role="status">{failed ? "書架載入失敗，請重新整理。" : "書架載入中…"}</p>}
+        {library && <>
+          <section className="shelf originals">
+            <h2>原創書庫<small>ORIGINAL WORKS</small></h2>
+            <div className="shelf-row">
+              {library.originals.map(book => <BookCard key={book.cover} {...book} />)}
             </div>
-            <div className="home-series-card__content">
-              <p className="home-series-card__eyebrow">原創長篇 · 六部曲</p>
-              <h2 className="home-series-card__title">Aurelis</h2>
-              <p className="home-series-card__description">
-                Aurelis 的六部曲與外傳，將從這裡展開。
-              </p>
+          </section>
+          <section className="shelf">
+            <h2>私人收藏<small>PRIVATE COLLECTIONS</small></h2>
+            <div className="shelf-row">
+              {library.themes.map(theme => (
+                <BookCard key={theme.id} title={theme.themeName} cover={theme.cover}
+                  selected={openId === theme.id}
+                  toggle={() => setOpenId(openId === theme.id ? "" : theme.id)} />
+              ))}
             </div>
-            <button
-              className="home-series-card__link"
-              type="button"
-              onClick={() => navigate("/series/aurelis")}
-            >
-              進入作品
-              <span className="material-symbols-outlined" aria-hidden="true">
-                arrow_forward
-              </span>
-            </button>
-          </article>
-
-          {themeData.map((theme) => (
-            <article className="theme-card" key={theme.id}>
-              <img
-                className="theme-card__badge"
-                src={getIconSrc(theme.icon)}
-                alt=""
-                aria-hidden="true"
-              />
-
-              <div className="theme-card__content">
-                <div className="theme-card__heading">
-                  <h2 className="theme-card__title">{theme.themeName}</h2>
-                  <img
-                    className="theme-card__mark"
-                    src={getIconSrc(theme.markIcon ?? "book-icon.png")}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                </div>
-                <p className="theme-card__description">{theme.description}</p>
-                <div className="theme-card__tags">
-                  {theme.themeTitle.map((item) => (
-                    <button
-                      className="theme-card__tag"
-                      key={item}
-                      onClick={() => handleThemeClick(item)}
-                      type="button"
-                    >
-                      {item}
-                    </button>
-                  ))}
-                </div>
+          </section>
+          {open && (
+            <section id="collection-panel" aria-label={open.themeName}>
+              <button type="button" onClick={() => setOpenId("")} aria-label="收合分類">
+                {open.themeName}<span aria-hidden="true">⌃</span>
+              </button>
+              <div>
+                {open.themeTitle.map(item => (
+                  <Link key={item} to={`/word/${item}`}>{item}</Link>
+                ))}
               </div>
-            </article>
-          ))}
-
-          {quickLinks.length > 0 && <Nav variant="home" items={quickLinks} />}
-        </div>
-      </section>
+            </section>
+          )}
+        </>}
+      </div>
     </main>
   );
 }

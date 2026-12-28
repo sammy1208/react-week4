@@ -13,7 +13,17 @@ export interface SeriesStorySummary {
   publishedCount: number;
 }
 
+export interface SeriesVolume {
+  label: string;
+  numeral: string;
+  title: string;
+  cover: string;
+  start: number;
+  end: number;
+}
+
 export interface SeriesStory extends SeriesStorySummary {
+  volumes?: SeriesVolume[];
   seriesId: string;
   seriesTitle: string;
   chapters: SeriesChapter[];
