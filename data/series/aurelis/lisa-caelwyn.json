@@ -1,0 +1,20 @@
+{
+  "id": "lisa-caelwyn",
+  "title": "第三頁的誤差",
+  "category": "人物外傳",
+  "character": "莉莎",
+  "subtitle": "LISA CAELWYN",
+  "cover": "lisa-caelwyn",
+  "description": "莉莎・凱爾溫，從入學前的夏末到新生週。",
+  "publishedCount": 1,
+  "seriesId": "aurelis",
+  "seriesTitle": "Aurelis",
+  "chapters": [
+    {
+      "id": "001",
+      "title": "第三頁的誤差",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/lisa-caelwyn/001.json"
+    }
+  ]
+}

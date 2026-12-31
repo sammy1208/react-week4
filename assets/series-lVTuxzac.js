@@ -1,0 +1,1 @@
+import{f as r}from"./index-3rQjFk91.js";function t(e){if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(e))throw new Error("無效的系列或作品代號");return e}async function s(e){return r(`data/series/${t(e)}/index.json`)}async function o(e,a){return r(`data/series/${t(e)}/${t(a)}.json`)}export{o as a,s as f};

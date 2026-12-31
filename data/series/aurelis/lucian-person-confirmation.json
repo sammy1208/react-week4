@@ -1,0 +1,19 @@
+{
+  "id": "lucian-person-confirmation",
+  "title": "本人確認",
+  "category": "人物外傳",
+  "character": "路西安",
+  "cover": "lucian-person-confirmation",
+  "description": "路西安，八歲那年的一段休養時光。",
+  "publishedCount": 1,
+  "seriesId": "aurelis",
+  "seriesTitle": "Aurelis",
+  "chapters": [
+    {
+      "id": "001",
+      "title": "本人確認",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/lucian-person-confirmation/001.json"
+    }
+  ]
+}

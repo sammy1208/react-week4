@@ -2,8 +2,12 @@
   "id": "theo-merren",
   "title": "西奧傳",
   "category": "人物外傳",
+  "character": "西奧",
+  "subtitle": "THEO MERREN",
+  "cover": "theo-merren",
   "description": "跟隨西奧的視角，從入學前走進他的學院生活。",
-  "publishedCount": 8,
+  "publishedCount": 23,
+  "interludeCount": 1,
   "seriesId": "aurelis",
   "seriesTitle": "Aurelis",
   "chapters": [
@@ -54,6 +58,97 @@
       "title": "早餐之後",
       "status": "published",
       "contentPath": "novels/encrypted/aurelis/theo-merren/008.json"
+    },
+    {
+      "id": "009",
+      "title": "先讓我買完",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/009.json"
+    },
+    {
+      "id": "010",
+      "title": "輪到他接手",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/010.json"
+    },
+    {
+      "id": "011",
+      "title": "湖邊那段欄杆",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/011.json"
+    },
+    {
+      "id": "012",
+      "title": "還沒輪到你",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/012.json"
+    },
+    {
+      "id": "013",
+      "title": "先搬上去",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/013.json"
+    },
+    {
+      "id": "014",
+      "title": "找你看圖",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/014.json"
+    },
+    {
+      "id": "015",
+      "title": "看著像",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/015.json"
+    },
+    {
+      "id": "016",
+      "title": "由本人回答",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/016.json"
+    },
+    {
+      "id": "017",
+      "title": "繞到另一邊",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/017.json"
+    },
+    {
+      "id": "018",
+      "title": "送到本人手上",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/018.json"
+    },
+    {
+      "id": "019",
+      "title": "留給自己的時間",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/019.json"
+    },
+    {
+      "id": "020",
+      "title": "自己說出口",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/020.json"
+    },
+    {
+      "id": "021",
+      "title": "還要慢慢學",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/021.json"
+    },
+    {
+      "id": "022",
+      "title": "帶去湖邊的那張圖",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-merren/022.json"
+    },
+    {
+      "id": "interlude-after-022",
+      "title": "再下一盤",
+      "status": "published",
+      "interlude": true,
+      "contentPath": "novels/encrypted/aurelis/theo-merren/interlude-after-022.json"
     }
   ]
 }

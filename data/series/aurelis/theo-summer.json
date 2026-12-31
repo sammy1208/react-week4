@@ -1,0 +1,19 @@
+{
+  "id": "theo-summer",
+  "title": "從這裡出發",
+  "category": "獨立番外",
+  "character": "西奧",
+  "cover": "theo-merren",
+  "description": "西奧五年級升六年級的暑假。",
+  "publishedCount": 1,
+  "seriesId": "aurelis",
+  "seriesTitle": "Aurelis",
+  "chapters": [
+    {
+      "id": "001",
+      "title": "從這裡出發",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/theo-summer/001.json"
+    }
+  ]
+}

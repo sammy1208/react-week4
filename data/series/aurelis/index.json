@@ -6,8 +6,50 @@
       "id": "theo-merren",
       "title": "西奧傳",
       "category": "人物外傳",
+      "character": "西奧",
+      "subtitle": "THEO MERREN",
+      "cover": "theo-merren",
       "description": "跟隨西奧的視角，從入學前走進他的學院生活。",
-      "publishedCount": 8
+      "publishedCount": 23,
+      "interludeCount": 1
+    },
+    {
+      "id": "lisa-caelwyn",
+      "title": "第三頁的誤差",
+      "category": "人物外傳",
+      "character": "莉莎",
+      "subtitle": "LISA CAELWYN",
+      "cover": "lisa-caelwyn",
+      "description": "莉莎・凱爾溫，從入學前的夏末到新生週。",
+      "publishedCount": 1
+    },
+    {
+      "id": "mandy-reed",
+      "title": "帶著棋盤去上學",
+      "category": "人物外傳",
+      "character": "曼蒂",
+      "subtitle": "MANDY REED",
+      "cover": "mandy-reed",
+      "description": "曼蒂・里德，開學前最後一段暑假。",
+      "publishedCount": 1
+    },
+    {
+      "id": "lucian-person-confirmation",
+      "title": "本人確認",
+      "category": "人物外傳",
+      "character": "路西安",
+      "cover": "lucian-person-confirmation",
+      "description": "路西安，八歲那年的一段休養時光。",
+      "publishedCount": 1
+    },
+    {
+      "id": "theo-summer",
+      "title": "從這裡出發",
+      "category": "獨立番外",
+      "character": "西奧",
+      "cover": "theo-merren",
+      "description": "西奧五年級升六年級的暑假。",
+      "publishedCount": 1
     }
   ]
 }

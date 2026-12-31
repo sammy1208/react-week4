@@ -1,0 +1,20 @@
+{
+  "id": "mandy-reed",
+  "title": "帶著棋盤去上學",
+  "category": "人物外傳",
+  "character": "曼蒂",
+  "subtitle": "MANDY REED",
+  "cover": "mandy-reed",
+  "description": "曼蒂・里德，開學前最後一段暑假。",
+  "publishedCount": 1,
+  "seriesId": "aurelis",
+  "seriesTitle": "Aurelis",
+  "chapters": [
+    {
+      "id": "001",
+      "title": "帶著棋盤去上學",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis/mandy-reed/001.json"
+    }
+  ]
+}
