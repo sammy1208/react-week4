@@ -3,7 +3,7 @@
   "title": "王立騎士團 AU",
   "category": "騎士團",
   "description": "席拉在王都的故事，從麥穗旅店的一個深夜開始。",
-  "publishedCount": 86,
+  "publishedCount": 97,
   "seriesId": "aurelis-au",
   "seriesTitle": "Aurelis AU",
   "volumes": [
@@ -604,6 +604,72 @@
       "title": "北境來的提案",
       "status": "published",
       "contentPath": "novels/encrypted/aurelis-au/knights/086.json"
+    },
+    {
+      "id": "087",
+      "title": "影子裡的貓叫聲",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/087.json"
+    },
+    {
+      "id": "088",
+      "title": "地下搜救開始！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/088.json"
+    },
+    {
+      "id": "089",
+      "title": "地下城的貓咪大遷徙",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/089.json"
+    },
+    {
+      "id": "090",
+      "title": "這封情書不是寄給你的！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/090.json"
+    },
+    {
+      "id": "091",
+      "title": "被挾持的契約事務官",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/091.json"
+    },
+    {
+      "id": "092",
+      "title": "把側門讓出來！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/092.json"
+    },
+    {
+      "id": "093",
+      "title": "我家的廚房沒這麼大！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/093.json"
+    },
+    {
+      "id": "094",
+      "title": "阿爾，跟我回家吧！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/094.json"
+    },
+    {
+      "id": "095",
+      "title": "伯爵的午餐邀請",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/095.json"
+    },
+    {
+      "id": "096",
+      "title": "歡迎回來，曼蒂！",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/096.json"
+    },
+    {
+      "id": "097",
+      "title": "夢裡有人在唱歌",
+      "status": "published",
+      "contentPath": "novels/encrypted/aurelis-au/knights/097.json"
     }
   ]
 }
